@@ -251,6 +251,7 @@ addEventListener('keydown', e => {
   if (k === 'z' && !e.shiftKey) { e.preventDefault(); step(hist, fut); }
   else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); step(fut, hist); }
 });
+try { const f = new URLSearchParams(location.search).get('f'); const b = f && document.querySelector(`.tabs button[data-f="${f}"]`); if (b) b.click(); } catch (e) {}
 draw();
 }
 </script>
